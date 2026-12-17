@@ -1417,3 +1417,47 @@ html:has(#taskPlayer[open]){overflow:hidden}
 @media(max-width:740px) and (max-height:760px){
  .headline p{display:none}
 }
+
+/* Citation */
+#citation{padding:clamp(44px,5vw,84px) 0;border-top:1px solid #ffffff12;background:radial-gradient(ellipse at 68% 45%,#0a1b2a,transparent 66%),#05090f}
+#citation .wrap{display:grid;grid-template-columns:36% minmax(0,1fr);gap:6%;align-items:center}
+#citation h2{font-size:clamp(32px,3.12vw,52px)}
+#citation em{font-style:normal;color:#94d8ff}
+#citation p{margin:16px 0 24px;max-width:37ch;font-size:clamp(15px,1.15vw,18px);line-height:1.6;color:#b9c7d9}
+.citationActions{display:flex;gap:12px;flex-wrap:wrap}
+.citationActions .outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:42px;white-space:nowrap}
+.citationActions svg{stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#copyBib{min-width:148px;background:var(--white);color:#071323;font-weight:540}
+#copyBib:hover{background:#b6e5ff}
+#copyBib.copied{background:var(--aqua)}
+#bibStatus{font-size:14px;color:#c1def0}
+#bibStatus:not(:empty){margin-top:12px}
+#citation pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:clamp(20px,2.3vw,36px);background:#060d16;border:1px solid #97cff838;border-radius:16px;color:#dbe6f2}
+#bibtex{display:block;font:400 clamp(12.5px,1.03vw,15px)/1.78 GM,monospace;letter-spacing:0;user-select:all}
+#bibtex span:not(.bibField){color:var(--blue)}
+#bibtex b{color:var(--aqua);font-weight:500}
+@media(min-width:741px) and (max-width:780px){
+ nav{gap:13px}
+}
+@media(max-width:1090px){
+ #citation .wrap{grid-template-columns:minmax(0,1fr);gap:26px}
+ #citation p{max-width:none;margin:12px 0 20px}
+ #bibtex{font-size:14px}
+}
+@media(max-width:740px){
+ header.menu nav{max-height:calc(100dvh - var(--bar) - 12px);overflow-y:auto}
+ #citation .over{font-size:10px}
+ #citation pre{padding:16px}
+ #bibtex{font-size:clamp(12px,2.25vw,14px);line-height:1.65}
+ .citationActions{gap:8px}
+ .citationActions .outline{font-size:13px;gap:6px;padding:0 12px}
+ #copyBib{min-width:132px}
+}
+@media(max-width:565px){
+ #bibtex{white-space:normal}
+ .bibField{display:block;padding-left:2ch;text-indent:-2ch;margin:4px 0}
+}
+@media(max-width:360px){
+ .citationActions .outline{flex:1;padding:0 6px;font-size:12px}
+ #copyBib{min-width:0}
+}

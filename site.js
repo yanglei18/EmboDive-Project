@@ -874,3 +874,30 @@ if(reduced){
 }
 window.replays={feature,arms,compare}
 })()
+
+;(()=>{
+ const button=$('#copyBib'),label=button.querySelector('span'),entry=$('#bibtex'),status=$('#bibStatus')
+ const bib=entry.textContent+'\n'
+ if(location.protocol==='file:'){
+  $('#citation a[download]').href='data:application/x-bibtex;charset=utf-8,'+encodeURIComponent(bib)
+ }
+ let reset
+ function restore(){
+  button.classList.remove('copied')
+  label.textContent='Copy BibTeX'
+ }
+ button.onclick=async()=>{
+  clearTimeout(reset)
+  try{
+   await navigator.clipboard.writeText(bib)
+   status.textContent=''
+   button.classList.add('copied')
+   label.textContent='Copied!'
+   reset=setTimeout(restore,2200)
+  }catch{
+   restore()
+   window.getSelection().selectAllChildren(entry)
+   status.textContent='BibTeX selected. Use your device’s Copy command or download the .bib file.'
+  }
+ }
+})()

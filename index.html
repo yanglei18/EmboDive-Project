@@ -22,7 +22,7 @@
 <header>
 <div class="wrap head">
 <a class="brand" href="#home"><svg viewBox="0 0 40 40"><use href="#brand"/></svg>EmboDive</a>
-<nav id="nav" aria-label="Main"><a href="#home" class="on">Overview</a><a href="#experience">Demo</a><a href="#method">How it works</a><a href="#streaming">Streaming</a><a href="#verification">Verification</a><a href="#tasks">Tasks</a><a href="#results">Results</a></nav>
+<nav id="nav" aria-label="Main"><a href="#home" class="on">Overview</a><a href="#experience">Demo</a><a href="#method">How it works</a><a href="#streaming">Streaming</a><a href="#verification">Verification</a><a href="#tasks">Tasks</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
 <button class="outline source log">Episode log <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowUpRight"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
 <button class="mobile openmenu" aria-label="Navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Menu"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
 </div>
@@ -468,6 +468,35 @@
 <dialog id="sourceDialog" aria-labelledby="referenceName"><div class="modalTitle"><div class="over tag"><i></i> Published reference</div><button class="close" aria-label="Close reference"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="sourceBody"></div></dialog>
 </div></section>
 
+<section id="citation" aria-labelledby="citationTitle">
+ <div class="wrap">
+  <div>
+   <div class="over tag"><i></i> Citation</div>
+   <h2 id="citationTitle">Cite <em>EmboDive.</em></h2>
+   <p>If you use EmboDive in your research, please cite the project using this BibTeX entry.</p>
+   <div class="citationActions">
+    <button type="button" id="copyBib" class="outline">
+     <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+     <span aria-live="polite">Copy BibTeX</span>
+    </button>
+    <a class="outline" href="./EmboDive.bib" download="EmboDive.bib">
+     <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>
+     Download .bib
+    </a>
+   </div>
+   <div id="bibStatus" role="status"></div>
+  </div>
+  <pre><code id="bibtex"><span>@misc</span>{<b>yang2026embodive</b>,
+  <span class="bibField"><span>title</span>  = {{EmboDive: Turning a Locally Deployed LLM
+             into a Real-Time Robot-Use Agent}},</span>
+  <span class="bibField"><span>author</span> = {Yang, Lei and Yu, Haibao and Su, Jiangtao and
+            Song, Ziying and Li, Zirui and Ren, Yangang and
+            Chi, Haozhuang and Huang, Heye and Lv, Chen},</span>
+  <span class="bibField"><span>year</span>   = {2026},</span>
+  <span class="bibField"><span>url</span>    = {https://yanglei18.github.io/EmboDive-Project/}</span>
+}</code></pre>
+ </div>
+</section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 40 40"><use href="#brand"/></svg>EmboDive</a><span>Offline replay · LIBERO-Pro · 1× recorded time</span><a href="#home">Back to top <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowUp"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></div></footer>
 <dialog id="record">
