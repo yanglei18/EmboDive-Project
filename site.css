@@ -185,12 +185,14 @@ dt{color:var(--soft)}dd{text-align:right}dialog .small{font-size:14px;margin:22p
  .heroArt{background-size:119% auto;background-position:center 86%;mask-image:linear-gradient(transparent,#000 23%,#000 70%,transparent 92%)}
  .hero{max-height:94vw;min-height:745px}
 }
-@media(max-width:740px){
- :root{--bar:62px;--g:5.4vw}
+@media(max-width:870px){
  .mobile{display:inline-flex}.openmenu{width:35px;height:38px}.openmenu .icon{width:24px;height:24px}
- .brand svg{width:28px;height:28px}
  nav{display:none;top:var(--bar);left:0;transform:none;width:100%;height:auto;background:#0b101a;padding:24px 26px;border:1px solid var(--edge);border-radius:14px}
  header.menu nav{display:grid;gap:22px}nav a{font-size:16px}.on:after{display:none}
+}
+@media(max-width:740px){
+ :root{--bar:62px;--g:5.4vw}
+ .brand svg{width:28px;height:28px}
  .hero{min-height:724px;max-height:940px;height:100svh}
  .title{top:max(93px,12svh);padding:0 3%}
  .title h1{font-size:clamp(62px,16.7vw,91px)}
@@ -1416,20 +1418,44 @@ html:has(#taskPlayer[open]){overflow:hidden}
  .headline p{display:none}
 }
 
-/* Header citation shortcut */
-#copyBib{width:96px;padding:0;gap:8px;line-height:36px}
-#copyBib .icon{width:16px;height:16px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+/* Header actions */
+.headActions{display:flex;align-items:center;gap:10px;flex:none}
+.headActions .outline{line-height:36px;gap:8px;white-space:nowrap}
+.headActions .icon{width:16px;height:16px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#copyBib{width:96px;padding:0}
 #copyBib.copied{color:var(--aqua);border-color:#50e5c580}
 #copyBib:not(.copied) .check,#copyBib.copied .icon>:not(.check){display:none}
-@media(min-width:741px) and (max-width:990px){
+@media(min-width:871px) and (max-width:1280px){
+ nav{position:static;transform:none}
+}
+@media(min-width:871px) and (max-width:1040px){
  .head{width:calc(100% - 48px)}
- nav{position:static;transform:none;gap:clamp(10px,5vw - 27px,16px)}
- nav a{font-size:clamp(12px,1.55vw,13px)}
+ nav{gap:clamp(10px,5vw - 33px,16px)}
+ nav a{font-size:13px}
 }
-@media(max-width:990px){
- #copyBib{font-size:13px;width:86px;gap:6px;line-height:34px}
+@media(max-width:1040px){
+ .headActions{gap:8px}
+ .headActions .outline{font-size:13px;line-height:34px;gap:6px;padding-inline:12px}
+ #copyBib{width:86px}
 }
-@media(max-width:740px){
- #copyBib{margin-left:auto;margin-right:12px}
+@media(max-width:870px){
+ .headActions{margin-left:auto;margin-right:10px}
  header.menu nav{max-height:calc(100dvh - var(--bar) - 12px);overflow-y:auto}
+}
+@media(max-width:460px){
+ .head{width:calc(100% - 28px)}
+ .headActions{gap:6px;margin-right:6px}
+ .headActions .outline{font-size:12px;padding-inline:10px}
+ .headActions .log .icon{display:none}
+ #copyBib{width:78px}
+}
+@media(max-width:380px){
+ .head .brand{font-size:17px;gap:6px}
+ .head .brand svg{width:23px;height:23px}
+ .headActions .outline{padding-inline:8px}
+ #copyBib{width:60px}
+ #copyBib .icon{display:none}
+}
+@media(max-width:340px){
+ .head{width:calc(100% - 16px)}
 }
