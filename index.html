@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03070c">
+<title>EmboDive — Local Streaming Inference</title>
+<meta name="description" content="EmboDive uses a local language model for streaming robot planning, real-time execution and feedback-based verification. Explore recorded LIBERO and RoboTwin simulations.">
+<link rel="icon" href="./assets/brand.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="ice" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#dbfbff"/><stop offset=".52" stop-color="#58d3ff"/><stop offset="1" stop-color="#477aff"/></linearGradient>
+ <symbol id="brand" viewBox="0 0 40 40"><path fill="url(#ice)" d="M0 7.3 19 16.6 39 0 38 6.1 19.3 22.1 0 12.6zm3 10.1 16.4 8L36 11.1l-1.3 6.2-15 13.3L3.5 22.5zm3.9 10.1L20 34l12.7-11.6-1.4 6.4-11 10.4L7.6 33z"/></symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap head">
+<a class="brand" href="#home"><svg viewBox="0 0 40 40"><use href="#brand"/></svg>EmboDive</a>
+<nav id="nav" aria-label="Main"><a href="#home" class="on">Overview</a><a href="#experience">Demo</a><a href="#method">How it works</a><a href="#streaming">Streaming</a><a href="#verification">Verification</a><a href="#tasks">Tasks</a><a href="#results">Results</a></nav>
+<button class="outline source log">Episode log <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowUpRight"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
+<button class="mobile openmenu" aria-label="Navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Menu"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+</div>
+</header>
+<main>
+<section id="home" class="hero">
+ <div class="wideIntro wrap">
+  <div class="headline">
+   <div class="over tag"><i></i> Local inference <b>/</b> Qwen3.8-27B</div>
+   <h1>EmboDive</h1>
+   <h2>Real-Time Robotic Manipulation<br>via Local Streaming Inference</h2>
+   <p>An open-source language model plans as the robot moves. Gripper feedback tells it when to adjust.</p>
+   <div class="watchLinks"><a class="enter" href="#experience"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> Watch the demo</a><a class="twinLink" href="#tasks">Dual-arm demo <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowDownRight"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg></a></div>
+  </div>
+  <div class="cinema">
+   <video id="feature" muted loop playsinline preload="auto" poster="assets/images/shot-001.jpg" src="assets/video/hero-bowl.mp4" aria-label="LIBERO-Pro replay moving the bowl from the cabinet to the plate"></video>
+   <svg id="featurePath" viewBox="0 0 1440 960" aria-hidden="true"><defs><linearGradient id="pathInk" x2="1" y1="0" y2="0"><stop stop-color="#39acfa"/><stop offset="1" stop-color="#8fffe4"/></linearGradient><filter id="glimmer"><feGaussianBlur stdDeviation="7"/></filter></defs><path stroke="#36cfff" stroke-width="13" opacity=".72" filter="url(#glimmer)"/><path stroke="url(#pathInk)" stroke-width="3"/><g></g></svg>
+  </div>
+ </div>
+ <div class="frontDeck wrap">
+   <div class="frontLine">
+    <button class="runFilm" id="frontPlay" aria-label="Play hero replay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Pause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button>
+    <span class="frontTime">00.00</span><span class="frontRail"><i></i><input id="frontSeek" aria-label="Hero playback in seconds" type="range" min="0" step=".0001" value="0"></span><span class="frontDuration">11.04 s</span>
+    <span class="simBadge">LIBERO-Pro <b>·</b> 1× replay</span>
+   </div>
+   <div class="heroChapters">
+    <button data-scene="0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon AudioLines"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg><span><strong>Stream the plan</strong><small>First motion at 72 ms</small></span></button>
+    <button data-scene="3.386"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ScanLine"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><span><strong>Verify the grip</strong><small>Test the hold with a lift</small></span></button>
+    <button data-scene="4.786"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Waypoints"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg><span><strong>Carry and place</strong><small>Move the bowl to the plate</small></span></button>
+    <div class="heroReadout"><small id="heroKicker"></small><strong id="heroText"></strong></div>
+   </div>
+ </div>
+</section>
+
+<section id="local">
+<div class="wave" aria-hidden="true"></div>
+<div class="wrap reveal">
+<div class="localcap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Cpu"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg> Qwen3.8-27B</div>
+<h2>All of this <span>runs locally.</span></h2>
+<p>One local model request sets the robot in motion. A controller running at about 20 Hz uses RGB-D, pose and gripper feedback to check what happens next.</p>
+<div class="linksTo"><a href="#streaming">01 &nbsp; Streaming execution <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowDown"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a><a href="#verification">02 &nbsp; Online verification <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowDown"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a></div><div class="facts"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Check"><path d="M20 6 9 17l-5-5"/></svg> No cloud API calls</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Check"><path d="M20 6 9 17l-5-5"/></svg> No task-specific fine-tuning</span></div>
+</div></section>
+<section id="experience" data-view="0">
+<div class="wrap">
+<div class="sectionTop">
+<div>
+<div class="over tag"><i></i> LIBERO-Pro <b>/</b> Spatial 08 <b>/</b> 1×</div>
+<h2>One task. <span>Three perspectives.</span></h2>
+</div>
+<div class="tabs" role="tablist" aria-label="Perspectives">
+<button role="tab" aria-selected="true" id="exec" aria-controls="viewer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Box"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Execution</button>
+<button role="tab" aria-selected="false" id="plan" aria-controls="viewer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon AudioLines"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg> Streaming</button>
+<button role="tab" aria-selected="false" id="feedback" aria-controls="viewer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Activity"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg> Verification</button>
+</div>
+</div>
+<div class="viewer" id="viewer" role="tabpanel" aria-labelledby="exec">
+<div class="pictures">
+<div class="stage" data-shot="2">
+<video id="wide" src="assets/video/execution.mp4" muted playsinline preload="metadata"></video>
+<video id="macro" src="assets/video/grip.mp4" muted playsinline preload="metadata"></video>
+<svg id="trackBowl" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="frameTools"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Scan"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg> 1× &nbsp; Simulation replay</span><button id="trace" title="Toggle bowl trajectory" aria-label="Toggle bowl trajectory" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Waypoints"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg></button><button class="zoom" aria-label="Enlarge frame" title="Enlarge frame"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Maximize2"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></button></div>
+<div class="object-marker" aria-hidden="true"><div class="rect"></div><div>Black bowl</div></div>
+<div class="pin" aria-hidden="true"><i></i><div>Grip check</div></div>
+<div class="scaption"><div class="dot"></div><div id="phase">Transport</div><span> / </span><div class="snumber" id="step">Step 140</div></div>
+</div>
+<aside>
+<div class="take execTake">
+<div class="over"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Waypoints"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg> Autonomous execution</div>
+<h3>Move the black bowl from the cabinet to the plate.</h3>
+<div class="phaseList">
+<button data-seek="2.24"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Check"><path d="M20 6 9 17l-5-5"/></svg></i>Approach<span>01</span></button>
+<button data-seek="3.92"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Check"><path d="M20 6 9 17l-5-5"/></svg></i>Grasp<span>02</span></button>
+<button data-seek="4.737"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Check"><path d="M20 6 9 17l-5-5"/></svg></i>Lift and verify<span>03</span></button>
+<button data-seek="7.04"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Check"><path d="M20 6 9 17l-5-5"/></svg></i>Transport<span>04</span></button>
+<button data-seek="11.04"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Check"><path d="M20 6 9 17l-5-5"/></svg></i>Place and release<span>05</span></button>
+</div>
+<button class="toView" data-go="1">See the plan <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowRight"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+</div>
+<div class="take planTake">
+<div class="over"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Cpu"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg> Local Qwen3.8-27B</div>
+<h3>Move while planning.</h3>
+<p>The arm starts moving at 72 ms, gripper open. The full plan arrives at 580 ms.</p>
+<div class="fields">
+<button data-seek="0.365"><span>Action</span><em id="action">Place</em></button>
+<button data-seek="0.546"><span>Object</span><em id="object">Akita black bowl on the top of the cabinet</em></button>
+<button data-seek="0.582"><span>Target</span><em id="target"></em></button>
+</div>
+<div id="streamstate"><i></i> <span></span></div>
+<a class="toView" href="#streaming">Inspect the first 580 ms <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowRight"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<div class="take feedTake">
+<div class="over"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Activity"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg> Gripper feedback</div>
+<h3>Did the grasp hold?</h3>
+<p>The jaws met resistance. After lifting 10.3 cm, the controller measured a 4.85 mm gap. Both checks passed.</p>
+<div class="gauge"><span>Jaw opening</span><strong id="mm">4.85 mm</strong></div>
+<svg id="plot" viewBox="0 0 330 67" preserveAspectRatio="none" aria-label="Measured gripper opening over 220 control steps" role="img"></svg>
+<div class="events">
+<button data-seek="4.040">Grip check <span>Step 80</span></button>
+<button data-seek="4.737">Lift verified <span>Step 94</span></button>
+</div>
+<a class="toView" href="#verification">Compare v5 and v6 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowRight"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+</aside>
+</div>
+<div class="deck">
+<div class="controls">
+<button id="play" aria-label="Play trace" title="Play trace"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Pause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button>
+<button id="reset" aria-label="Restart trace" title="Restart trace"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon RotateCcw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+<div class="timer"><output>7.04</output> <span>/ 11.04 s</span></div>
+<span class="oneX" id="rate">1× <span>Actual time</span></span>
+<span class="filler"></span>
+<button class="jump" data-go="2" aria-label="Replay the lift check at normal speed"><i></i> Jump to grip check <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowUpRight"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
+</div>
+<div class="trackRow">
+<div class="legend"><div>Inference</div><div>Motion</div><div>Feedback</div></div>
+<div class="tracks">
+<div class="rail rl1"><i></i></div>
+<div class="rail rl2"><i></i></div>
+<div class="rail rl3"><i></i><b></b></div>
+<div id="head"><div></div></div>
+<input aria-label="Seek within the eleven second episode" id="scrub" type="range" min="0" max="11040" step="1" value="7040"/>
+<div class="ruler"><span>0 s</span><span>2 s</span><span>4 s</span><span>6 s</span><span>8 s</span><span>10 s</span><span>11.04 s</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="footnote"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Offline MuJoCo replay · 220 recorded control steps</span>
+<a class="moreDemos" href="#tasks"><span aria-hidden="true"></span>Explore 9 more tasks <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowDown"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a><button class="source">View original frame <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowUpRight"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
+</div>
+</section>
+<section id="method" class="chapter">
+<div class="wrap">
+<div class="over tag"><i></i> How it works <b>/</b> Spatial 08</div>
+<div class="chapterTitle"><h2><span>Move while planning.</span> <em>Verify before carrying.</em></h2>
+<button class="outline" id="flowReplay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon RotateCcw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Replay at 1×</button></div>
+<p class="lead">One local model request, 220 control steps. The arm starts moving before Qwen names the destination.</p>
+<div id="machine" aria-label="The two decisions in Spatial 08">
+<div id="map">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="shell4" x2="0.26" y2="1"><stop stop-color="#fff"/><stop offset=".68" stop-color="#abd5e8"/><stop offset="1" stop-color="#6090a7"/></linearGradient>
+<g id="slideHand">
+<path d="M-9-11v-12h18v12" fill="url(#shell4)"/><path d="M-12-17h24" stroke="#507087" stroke-width="3"/>
+<path d="M-16 0v11l2 2v6h3V0M16 0v11l-2 2v6h-3V0" fill="#9fbbc8" stroke="#bcefff" stroke-width=".8"/>
+<path d="M-20-9l4-5h32l4 5V1l-3 4h-34l-3-4Z" fill="url(#shell4)" stroke="#f8ffff" stroke-width=".8"/>
+<path d="M-14 4h28" stroke="#365063" stroke-width="2"/><rect fill="#064259" x="-6" y="-10" width="12" height="5" rx="2"/><rect fill="#65ffd9" x="-4" y="-9" width="8" height="3" rx="1"/>
+</g>
+</defs></svg>
+<div id="planner" class="wing">
+<a href="#streaming" class="flowKey"><b>01</b> Streaming execution <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowDownRight"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg></a>
+<div class="sliceLabel"><span>Local Qwen3.8-27B</span><span id="atStamp">At <b id="planClock"></b></span></div>
+<div id="fields">
+<span><small>Action</small><b id="verbCell">…</b></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ChevronRight"><path d="m9 18 6-6-6-6"/></svg>
+<span><small>Object</small><b id="objectCell">…</b></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ChevronRight"><path d="m9 18 6-6-6-6"/></svg>
+<span><small>Destination</small><b id="destCell">···</b></span>
+</div>
+<div id="phrase"></div>
+<div id="parallel">
+<svg id="lanes" viewBox="0 0 340 170" role="img" aria-label="Two tracks share one clock. First motion at 72 milliseconds, target command at 551, complete plan at 580.">
+<defs>
+<linearGradient id="line4"><stop stop-color="#348dff"/><stop offset="1" stop-color="#87deff"/></linearGradient>
+<linearGradient id="shade4" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3e95ee" stop-opacity=".18"/><stop offset="1" stop-color="#3ef4c8" stop-opacity=".04"/></linearGradient>
+</defs>
+<rect x="53.3" y="40" width="273.7" height="91" fill="url(#shade4)" rx="3"/>
+<path d="M14 50H327M14 122H327" fill="none" stroke="#a8c6ed33" stroke-width="2" stroke-dasharray="3 4"/>
+<g stroke-width="1" stroke-dasharray="2 3"><path d="M53.3 44V135" stroke="#57e5bead"/><path d="M327 31V127" stroke="#72caffb0"/></g>
+<text x="14" y="29" fill="#a5d9ff">Qwen</text>
+<text x="327" y="16" fill="#8cd2ff" text-anchor="end" class="metric4">580 ms</text>
+<text x="327" y="31" fill="#b8cde3" text-anchor="end" class="tiny4">Plan complete</text>
+<path id="modelRail" d="M14 50H327" pathLength="580" stroke="#58afff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g id="arrivals"></g>
+<g id="arrivalGate"><path d="M295 58V59Q295 62 282 62H269Q260 62 260 72V82Q260 91 269 91H274" stroke="#76caff" fill="none" stroke-width="1.6"/><path d="M270 87l5 4-5 4" fill="none" stroke="#76caff" stroke-width="1.8"/></g>
+<text x="243" y="81" class="tiny4" fill="#abd8f5" text-anchor="end" id="named4">Bowl identified</text>
+<text x="69" y="99" id="armTag" fill="#8ef6dd">Arm</text>
+<path id="movingLine" d="M53 122H323" pathLength="500" stroke="#57e6c8" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g id="steps4"></g>
+<g id="ghost4" opacity=".31"><use href="#slideHand" transform="translate(37 90) scale(.97)"/></g>
+<g id="sliding4"><use href="#slideHand" transform="scale(1.16)"/></g>
+<text x="14" y="148" class="metric4" fill="#68edd0">72 ms</text>
+<text x="14" y="164" class="tiny4" fill="#bbdddb">First motion</text>
+<text x="327" y="148" class="metric4" text-anchor="end" fill="#6debc9">551 ms</text>
+<text x="327" y="164" class="tiny4" fill="#bbdddb" text-anchor="end">Target bowl</text>
+</svg>
+<input aria-label="Inspect inference and motion together, first 580 milliseconds" id="syncScan" type="range" min="0" max="580" step="1"/>
+</div>
+<div class="takeaway"><strong id="ahead"></strong><span id="beforePlan"></span></div>
+</div>
+<div id="hub">
+<div class="controlKey"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Scan"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg> RGB-D control <b id="ticks4"></b></div>
+<div id="scene"><video id="flowMovie" preload="metadata" playsinline muted src="assets/video/control-loop.mp4" aria-label="Recorded motion, Spatial 08"></video>
+<svg id="flight" viewBox="0 0 960 704" aria-hidden="true">
+<path id="past" fill="none" stroke-width="4.4" stroke-linecap="round"/><g id="sparks4"></g>
+<g id="track4"><circle r="19" fill="#00182a44" stroke-width="2"/><circle r="7" stroke-width="2.5" stroke="white"/></g>
+</svg>
+</div>
+<div class="inWire" id="ingress"><i></i></div><div class="inWire" id="outward"><i></i></div><div class="inWire" id="return4"><i></i></div>
+<div id="hubText"><strong id="act"></strong><span id="stepNo"></span></div>
+<div id="nowGap">Jaw gap <span id="gapReading"></span></div>
+</div>
+<div id="verifyNode" class="wing">
+<a class="flowKey" href="#verification"><b>02</b> Online verification <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowDownRight"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg></a>
+<div class="sliceLabel"><span>Gripper feedback</span><span id="checkStamp"></span></div>
+<div id="gripInput"><span id="gripMeasure"></span><strong id="forkText"></strong></div>
+<svg id="branches" viewBox="0 0 340 32" preserveAspectRatio="none" aria-hidden="true">
+<path d="M170 0V5Q170 12 158 12H96Q85 12 85 22V29M81 25l4 4 4-4" fill="none" stroke="#a3aec1" stroke-width="1.5"/>
+<path d="M170 0V5Q170 12 182 12H244Q255 12 255 22V29M251 25l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>
+<div class="compare4">
+<div class="choices4"><span><b>v5</b> Reopen</span><span><b>v6</b> Test lift</span></div>
+<div class="crop4"><img id="cut4" alt="Matched v5 and v6 gripper views at the same elapsed time"/><span></span></div>
+<div class="outcomes4"><span id="lost4"></span><span id="kept4"></span></div>
+</div>
+<div class="takeaway"><strong id="liftReading"></strong><span id="liftDecision"></span></div>
+</div>
+</div>
+<div class="flowMessage">
+<span id="statusMark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Activity"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><p id="flowCaption"></p>
+</div>
+<div id="machineControls">
+<div class="flowTime"><button id="flowPlay" aria-label="Play diagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Pause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button><span id="fcNow"></span><span>/ 11.04 s</span></div>
+<div class="pairBar" id="flowBar"><i></i><b></b><b></b><b></b><input type="range" aria-label="Seek the control diagram" id="flowSeek" min="0" max="11040" value="0" step="1"></div>
+<div id="moments" role="group" aria-label="Pause at a recorded event">
+<button data-cue="0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> Early motion</button><button data-cue="1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> Grip stalls</button><button data-cue="2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> Lift verified</button>
+</div></div>
+</div>
+<div class="footnote"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> 1× simulation replay · Key moments stay visible</span><span>Matched v5 and v6 runs · Same initial state and plan</span></div>
+</div>
+</section>
+
+<section id="streaming" class="chapter"><div class="wrap">
+<div class="over tag"><i></i>01 <b>/</b> Streaming execution</div>
+<div class="chapterTitle"><h2>The first <em>580 milliseconds.</em></h2>
+<button class="outline" id="streamPlay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> Replay at 1×</button></div>
+<p class="lead">How far can the arm move before the plan is complete? In this episode, the open gripper was <strong>92.4 mm</strong> from its starting point before Qwen finished responding.</p>
+<div class="micro">
+<div class="microL">
+<div class="microimage"><img id="motionFrame" alt="Open gripper in the Spatial 08 replay"><svg id="trail" viewBox="0 0 1024 576" aria-label="End-effector displacement"></svg>
+<div class="micrometa"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Scan"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg> MuJoCo · Spatial 08</span><span id="mTime"></span></div>
+<div class="mBottom"><span class="keyLabel">End-effector displacement</span><strong id="disp"></strong></div>
+</div>
+<div class="tokens"><div><span class="keyLabel"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Cpu"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg> Qwen3.8-27B</span><span id="tokenState"></span></div><div id="tokentext"></div></div>
+</div>
+<div class="instant"><div class="keyLabel">Recorded events <span>Choose a moment</span></div>
+<div class="instantList"></div></div>
+</div>
+<div class="microRuler"><div class="ticker"><div class="localTimes"></div><div class="trackTitles"><span>Inference</span><span>Open gripper</span></div><div id="needle"></div><input type="range" aria-label="Inspect the first 580 milliseconds" min="0" max="580" step="1" value="580" id="microscrub"></div>
+<div class="tickLabels"><span>0 ms</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>580 ms</span></div></div>
+<div class="microFoot"><p>Eleven control steps before the full response. The first ten centered the open gripper. Step 11 steered it toward the bowl. Contact waited for the completed plan.</p><button data-go="1" class="textlink">Watch the full episode <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowUpRight"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
+<article>
+<div class="copy"><div class="over">01 <b>/</b> Streaming execution</div><h3>Motion starts before<br> the plan is complete.</h3>
+<p>While Qwen generates its answer, the arm moves with the gripper open. The controller waits for the complete plan before it lowers the gripper and makes contact.</p>
+<button class="textlink" data-go="1">Replay at 1× <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowUpRight"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div>
+<div class="compare"><div class="over">LIBERO-Base <b>/</b> 40 episodes</div>
+<div class="measure"><span>First motion of at least 1 mm</span><strong>67 <small>ms</small></strong></div>
+<div class="line"><i style="width:13.4%"></i></div>
+<div class="measure model"><span>Complete model response</span><strong>484 <small>ms</small></strong></div>
+<div class="line"><i style="width:96.8%"></i></div>
+<div class="measureNote">Median time from request · 433 ms median overlap</div>
+</div></article></div></section>
+<section id="pace" class="chapter">
+ <div class="wrap">
+  <div class="over tag"><i></i> Paired replay <b>/</b> LIBERO-Pro · Spatial 05</div>
+  <div class="chapterTitle"><h2>Same plan. <em>Earlier motion.</em></h2><button class="outline" id="restartPace"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon RotateCcw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Replay both</button></div>
+  <p class="lead">Both runs move the bowl next to the ramekin onto the plate. With streaming, the gripper starts moving <strong>515 ms earlier</strong> and the task finishes <strong>252 ms sooner</strong> in this pair.</p>
+  <div id="paceBox">
+    <div class="pairedRows">
+     <div class="pane6 serial6"><div class="v6Frame"><video id="serialMovie" muted playsinline preload="metadata" src="assets/video/serial.mp4" poster="assets/images/shot-002.jpg" aria-label="Serial execution with the complete reply"></video><div class="pairHead6"><b>Serial</b><span></span></div><span class="travel"></span></div><div class="pairFacts"></div></div>
+     <div class="pane6 stream6"><div class="v6Frame"><video id="streamMovie" muted playsinline preload="metadata" src="assets/video/streaming.mp4" poster="assets/images/shot-002.jpg" aria-label="Streaming execution with early movement"></video><div class="pairHead6"><b>Streaming</b><span></span></div><span class="travel"></span></div><div class="pairFacts"></div></div>
+    </div>
+    <div class="bar6"><button id="pacePlay" class="runFilm" aria-label="Play both"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Pause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button><span id="paceTime"></span><input id="paceSeek" type="range" min="0" step=".0001" value="0" aria-label="Compare both episodes in seconds"><span>8.74 s</span><b>1×</b><button id="inspectPace"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Scan"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg> Inspect 500 ms</button></div>
+  </div>
+  <div class="filmNote"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <span>Two successful simulations with the same initial state and model output. First motion is 1 mm of displacement. Across 160 development pairs, streaming cut mean time to verdict by 285 ms, including failed trials.</span></div>
+ </div>
+</section>
+<section class="chapter" id="verification"><div class="wrap">
+<div class="over tag"><i></i>02 <b>/</b> Online verification</div>
+<div class="chapterTitle"><h2>Same plan. <em>Different outcome.</em></h2>
+<div class="caseTabs" role="group" aria-label="Verification examples"><button id="bCase" aria-pressed="true">Bowl lift</button><button id="dCase" aria-pressed="false">Bottle grasp</button></div></div>
+<p id="caseIntro" class="lead"></p>
+<div id="split">
+<div class="splitLegend"><div><span><b>v5</b> <i></i> Previous controller</span><strong id="leftOutcome"></strong></div>
+<div><span><b>v6</b> <i></i> Online verification</span><strong id="rightOutcome"></strong></div></div>
+<div class="splitScreen">
+<video muted playsinline preload="metadata" id="bowlPair" src="assets/video/bowl-comparison.mp4" aria-label="Matched v5 and v6 bowl simulations"></video>
+<video hidden muted playsinline preload="metadata" id="bottlePair" src="assets/video/bottle-comparison.mp4" aria-label="Matched v5 and v6 bottle simulations"></video>
+<div class="splitCaption"><div><b id="leftStep"></b><span id="leftAction"></span></div><div><b id="rightStep"></b><span id="rightAction"></span></div></div>
+</div>
+<div class="pairTransport">
+<button id="pairPlay" aria-label="Play both recordings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Pause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button>
+<button id="pairReset" aria-label="Replay comparison from the start"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon RotateCcw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+<div class="pairTime"><span id="pTime"></span> <span id="pTotal"></span></div>
+<div class="pairBar"><i></i><b></b><input id="compareSeek" aria-label="Seek both simulations" type="range" min="0" max="11040" step="1"></div>
+<span class="oneX">1× <span>Actual time</span></span>
+<button id="fork"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Waypoints"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg> Replay the split</button>
+</div></div>
+<div id="evidence"></div>
+<p class="protocol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Check"><path d="M20 6 9 17l-5-5"/></svg> Matched initial state, first RGB-D frame, model reply and plan. The two versions differ in more than one control rule.</p>
+<div class="underPair"><span id="pairNote"></span><button id="otherCase" class="textlink">Next case <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowRight"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
+</div></section>
+
+<section id="tasks" class="chapter">
+ <div class="wrap">
+  <div class="over tag"><i></i> RoboTwin 2.0 <b>/</b> Dual-arm manipulation</div>
+  <div class="chapterTitle"><h2>Two arms. <em>One stack.</em></h2><a class="jumpToGrid" href="#library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon LayoutGrid"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> 8 more tasks <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowDown"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a></div>
+  <p class="lead">The right arm centers the red block. After a visual check, the left arm stacks the green block on top.</p>
+  <div id="twinStage">
+   <div class="twinFilm">
+    <div class="v6Frame">
+     <video id="twinMovie" muted playsinline preload="metadata" poster="assets/images/shot-004.jpg" src="assets/video/dual-arm.mp4" aria-label="Dual-arm kinematic replay of recorded RoboTwin joints with re-simulated blocks"></video>
+     <div class="twinLegend"><span>ALOHA-AgileX</span><span>1× joint replay</span></div><div id="armStep"></div>
+    </div>
+    <div class="bar6"><button id="armsPlay" class="runFilm" aria-label="Play arm replay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Pause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button><span id="armsTime"></span><input id="armsSeek" aria-label="Dual-arm replay in seconds" type="range" min="0" step=".0001" value="0"><span>11.65 s</span><b>1×</b><button id="resetArms" aria-label="Restart dual-arm replay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon RotateCcw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></div>
+   </div>
+   <div class="armInfo">
+    <div class="aperture"><div class="over"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Activity"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg> Gripper opening</div><div class="armGauges"><div><span>Left</span><strong></strong><i></i></div><div><span>Right</span><strong></strong><i></i></div></div></div>
+    <div class="cameraFacts"><div class="over"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Camera"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg> Original camera frames</div><div class="twoShots">
+     <button data-photograph="0"><img src="assets/images/twin-start.png" alt="Initial RoboTwin head camera view"><span>Start <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Maximize2"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button>
+     <button data-photograph="1"><img src="assets/images/twin-end.png" alt="Final RoboTwin head camera view"><span>Finish <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Maximize2"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button>
+    </div></div>
+    <div class="armStats"><div><span>First hover command</span><b>522 ms</b></div><div><span>Full reply</span><b>689 ms</b></div><div><span>Recorded outcome</span><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Check"><path d="M20 6 9 17l-5-5"/></svg> Success</b></div></div>
+   </div>
+  </div>
+  <div id="armsChapters"></div>
+  <div class="filmNote"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <span>289 recorded steps · RoboTwin Core 32, seed 1. MuJoCo replays both arms at logged times and re-simulates block motion. Camera frames and outcome are original.</span></div>
+ </div>
+</section>
+<dialog id="camStill"><div><div class="taskCap"><div class="over">RoboTwin 2.0 <b>/</b> <span></span></div><button class="close" aria-label="Close frame"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><img alt="Original simulation camera view"></div></dialog>
+<section id="library" aria-labelledby="taskHeading">
+  <div class="wrap">
+    <div class="sectionTop">
+      <div>
+        <div class="over tag"><i></i> Task gallery <b>/</b> LIBERO</div>
+        <h2 id="taskHeading">Eight tasks. <span>Three LIBERO suites.</span></h2>
+      </div>
+      <button class="outline" id="watchTasks" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ListVideo"><path d="M21 5H3"/><path d="M10 12H3"/><path d="M10 19H3"/><path d="M15 12.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1-1.517-.86z"/></svg> Play all at 1× <span></span></button>
+    </div>
+    <div id="taskCards"></div>
+    <div class="taskNote"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <span>Selected successful simulations at recorded speed. The Plus episode used noisy sensor input. The replay shows a clear external view.</span></div>
+  </div>
+</section>
+<template id="taskTile">
+  <button class="taskCard" aria-haspopup="dialog" aria-controls="taskPlayer">
+    <span class="taskStill"><img alt="" width="1024" height="576"></span>
+    <span class="clipLength"></span>
+    <span class="tileText"><small></small><strong></strong></span>
+    <span class="tilePlay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span><span class="peekLine"></span>
+  </button>
+</template>
+<dialog id="taskPlayer" aria-labelledby="taskName">
+  <div class="taskCap">
+    <div class="over"><span id="taskNumber"></span><b>/</b><span id="taskSet"></span></div>
+    <div class="taskNav">
+      <button id="taskPrev" aria-label="Previous task"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ChevronLeft"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button id="taskNext" aria-label="Next task"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ChevronRight"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="close" aria-label="Close task replay" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+  <h2 id="taskName"></h2>
+  <div class="taskBody">
+    <div class="taskMedia">
+      <div id="taskScreen"><span id="taskPhase"></span><span id="replayBadge">MuJoCo replay</span></div>
+      <div class="taskControls">
+        <button id="taskToggle" aria-label="Play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Pause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon RotateCcw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+        <span id="taskNow"></span><input type="range" id="taskSeek" min="0" value="0" step="0.0001" aria-label="Replay time in seconds">
+        <span id="taskEnd"></span><span id="taskSpeed">1×</span>
+      </div>
+    </div>
+    <div class="taskReadout">
+      <div class="taskCommand">
+        <div class="over"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon AudioLines"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg> Qwen3.8-27B <small>Local</small></div>
+        <code id="taskTokens"></code>
+        <dl>
+          <div><dt title="Time to 1 mm of motion">First motion</dt><dd id="taskFirst"></dd></div>
+          <div><dt>Full reply</dt><dd id="taskReply"></dd></div>
+          <div><dt>Completion</dt><dd id="taskTotal"></dd></div>
+        </dl>
+      </div>
+      <div id="taskCues" role="group" aria-label="Jump to an action"></div>
+    </div>
+  </div>
+</dialog>
+<section id="results"><div class="wrap">
+<div class="resTop">
+<div><div class="over tag"><i></i> Results <b>/</b> Closed-loop simulation</div>
+<h2>Task success <em>and timing.</em></h2></div>
+<button id="exportResults" class="outline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Data CSV</button>
+</div>
+<div class="bar5">
+<div class="views5" role="group" aria-label="Select result view">
+<button data-pane="accuracy" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ChartNoAxesColumn"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></svg> Comparison</button>
+<button data-pane="latency" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Timer"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg> Timing details</button>
+</div>
+<label id="clockPicker">Timing on <select aria-label="Timing benchmark" id="clockBench"><option>LIBERO-Base</option><option>LIBERO-Pro</option><option>LIBERO-Plus</option><option>RoboTwin 2.0</option></select></label>
+</div>
+<div id="accuracy" class="resultPane">
+<div class="xTable" id="published5"></div>
+<div class="muted5">EmboDive reports median latency per full reply and median completion time on successful episodes. Published timings use different hardware and units. A dash indicates missing data.</div>
+</div>
+<div id="latency" class="resultPane" hidden>
+<div class="runHeader"><h3>EmboDive</h3><span>Medians · completion on successes only</span></div>
+<div id="timingRows"></div>
+<div class="timKey"><span>First motion</span><span>Inference latency</span><span>Control rate and P99 period cover all trials.</span></div>
+
+<div class="runHeader publicHead"><h3>Published timing measurements</h3><span>Original units of work</span></div>
+<p class="lead5">A prediction can cover several actions. A model turn, a command interval and a full episode measure different parts of the system.</p>
+<div id="timeRefs"></div>
+
+</div>
+<dialog id="episodes" aria-labelledby="matrixInfo"><div class="modalTitle"><div class="over tag"><i></i> EmboDive <b>/</b> Episodes</div><button class="close" aria-label="Close episodes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+<div class="matrix"><h2 id="matrixInfo"></h2><div id="localClock"></div><p id="matrixNote" class="analysisNote"></p>
+<div class="matrixKey"></div><div id="grid"></div>
+<div class="rowInfo"><div><span id="runID"></span><h4 id="runTask"></h4></div><div><strong id="runScore"></strong><span id="runDetails"></span></div></div>
+</div></dialog>
+<details id="eval5"><summary>Evaluation notes and sources <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ChevronDown"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>EmboDive runs general-purpose Qwen3.8-27B locally for text planning, with no task-specific fine-tuning. RGB-D skills handle vision. PEAR and PyRUA-Coder use post-trained vision-language models as robot-use agents.</p>
+<p>Each EmboDive score is the highest observed success rate among completed batches for that benchmark. Batch sizes and initial states differ. Timing uses the same batch. Inference latency includes all requests from submission to the complete reply. Completion time includes only successful episodes, from request (Base and Pro) or policy start (Plus and RoboTwin) through terminal grading. Inference and motion overlap.</p>
+<p id="samples5"></p>
+<p>LIBERO-Pro draws from the development pool. RoboTwin uses a same-set retest on 16 demo_clean tasks with two seeds. EmboDive checks success after the controller stops. Published results may differ in scoring rule, training data, task scope and hardware. A dash marks an unavailable result.</p>
+<p>First motion is a recorded 1 mm displacement. Base and Pro start timing at the model request, Plus at policy start including vision. RoboTwin uses the first qualifying encoder tick. Full reply measures the model request alone.</p>
+<p>One model turn, one action chunk and one full task represent different amounts of work. FastWAM completion times are means from a separate Bind-WAM reproduction with 97.1% success on LIBERO and 84.3% on seven RoboTwin tasks. Select the timing values to see their sources.</p>
+<div id="refs5"></div></details>
+<dialog id="sourceDialog" aria-labelledby="referenceName"><div class="modalTitle"><div class="over tag"><i></i> Published reference</div><button class="close" aria-label="Close reference"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="sourceBody"></div></dialog>
+</div></section>
+
+</main>
+<footer><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 40 40"><use href="#brand"/></svg>EmboDive</a><span>Offline replay · LIBERO-Pro · 1× recorded time</span><a href="#home">Back to top <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowUp"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></div></footer>
+<dialog id="record">
+<div class="modalTitle"><div class="over tag"><i></i> Episode log <b>/</b> Spatial 08</div><button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+<h2>Original simulation frame</h2>
+<p>Pick the akita black bowl on the top of the cabinet and place it on the plate.</p>
+<div class="logBody">
+<img src="assets/images/shot-005.jpg" alt="Original LIBERO-Pro top view of two bowls, a plate and the gripper">
+<dl>
+<dt>Evaluation</dt><dd>LIBERO-Pro · v6</dd>
+<dt>Task</dt><dd>Spatial task 08</dd>
+<dt>Model</dt><dd>Qwen3.8-27B</dd>
+<dt>Model response</dt><dd>0.580 s</dd>
+<dt>Grip check</dt><dd>Step 80</dd>
+<dt>Lift check</dt><dd>Step 94</dd>
+<dt>Final outcome</dt><dd>Success · 220 steps</dd>
+</dl>
+</div>
+<p class="small">This saved overhead image comes from libero_spatial_task-08. The cover and bowl views render the same simulation with presentation lighting and camera framing. Playback uses the recorded commands, model output and feedback. The outcome comes from the original closed-loop evaluation.</p>
+</dialog>
+<dialog id="enlarged"><button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></dialog>
+<script src="./replays.js"></script>
+<script src="./site.js"></script>
+<!-- Font and icon license notices are in THIRD-PARTY-NOTICES.txt. -->
+</body>
+</html>
