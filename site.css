@@ -180,7 +180,7 @@ dt{color:var(--soft)}dd{text-align:right}dialog .small{font-size:14px;margin:22p
  .fields{margin-bottom:8px}.events{margin-bottom:22px}.take h3{margin-top:12px}
  .voice{font-size:18px}.title p{max-width:74%}.title h2{font-size:24px;max-width:92%;margin:12px auto 0}
  article,article.grip{gap:4%}.compare{padding:20px}
- .head .log{font-size:13px;padding:0 12px;line-height:36px}.head .brand{font-size:20px}
+ .head .brand{font-size:20px}
  nav{gap:19px}nav a{font-size:13px}
  .heroArt{background-size:119% auto;background-position:center 86%;mask-image:linear-gradient(transparent,#000 23%,#000 70%,transparent 92%)}
  .hero{max-height:94vw;min-height:745px}
@@ -188,7 +188,7 @@ dt{color:var(--soft)}dd{text-align:right}dialog .small{font-size:14px;margin:22p
 @media(max-width:740px){
  :root{--bar:62px;--g:5.4vw}
  .mobile{display:inline-flex}.openmenu{width:35px;height:38px}.openmenu .icon{width:24px;height:24px}
- .brand svg{width:28px;height:28px}.head .log{margin-left:auto;margin-right:12px;font-size:12px;line-height:30px;padding:0 12px;gap:6px}.head .log .icon{width:14px}
+ .brand svg{width:28px;height:28px}
  nav{display:none;top:var(--bar);left:0;transform:none;width:100%;height:auto;background:#0b101a;padding:24px 26px;border:1px solid var(--edge);border-radius:14px}
  header.menu nav{display:grid;gap:22px}nav a{font-size:16px}.on:after{display:none}
  .hero{min-height:724px;max-height:940px;height:100svh}
@@ -435,7 +435,7 @@ nav{gap:16px}.tabs button{padding:0 11px}.instantList button{gap:9px;padding:9px
 .cells{gap:4px;grid-template-columns:repeat(20,minmax(0,1fr))}.matrixRow{margin-bottom:14px}
 }
 @media(max-width:900px){
-header .log{display:none}nav{left:auto;right:0;transform:none}.chapterTitle h2{font-size:33px}
+.chapterTitle h2{font-size:33px}
 .micro{grid-template-columns:1fr;gap:21px}.microL{display:grid;grid-template-columns:58% 42%;align-items:center}.tokens>div:first-child{align-items:flex-start;flex-direction:column;gap:7px}
 .tokens{border:0}.micrometa,.mBottom{padding:14px}.instantList button{gap:22px}.instantList strong{font-size:14px}
 .instantList small{display:inline;margin-left:12px}
@@ -445,7 +445,7 @@ header .log{display:none}nav{left:auto;right:0;transform:none}.chapterTitle h2{f
 @media(max-width:740px){
  .viewer,.deck,.trackRow,.tracks{min-width:0}.deck .ruler span:last-child{width:auto}
  .protocol{align-items:flex-start;line-height:1.5}
- .head .log{display:flex}.linksTo{gap:9px;flex-wrap:wrap}.linksTo a{gap:5px;font-size:13px}
+ .linksTo{gap:9px;flex-wrap:wrap}.linksTo a{gap:5px;font-size:13px}
  .tabs{width:100%;gap:0}.tabs button{font-size:12px;padding:0 4px}.tabs button svg{width:14px}
  .chapter{padding:39px 0 46px}.chapterTitle,.matrixTitle,.underPair,.microFoot,.rowInfo{align-items:flex-start;flex-direction:column}
  .chapterTitle h2{font-size:36px}.chapterTitle .outline{font-size:13px;line-height:34px}
@@ -493,7 +493,6 @@ nav a{white-space:nowrap}
 #moments button:hover{color:#fff;border-color:#ffffff80}
 #streaming article{margin-top:42px;padding-top:40px}#streaming article h3{margin:16px 0}
 @media(min-width:1081px) and (max-width:1220px){nav{gap:2vw}}
-@media(min-width:741px) and (max-width:955px){header .log{display:none}nav{left:auto;right:0;transform:none}}
 @media(min-width:975px) and (max-height:910px){
  #method{padding-top:28px}#method .lead{margin-bottom:18px}
  #method .chapterTitle{margin-bottom:11px}#method .tag{margin-bottom:9px}
@@ -977,7 +976,6 @@ nav a{white-space:nowrap}
 
 
 @media(min-width:1081px) and (max-width:1220px){nav{gap:2vw}}
-@media(min-width:901px) and (max-width:990px){header .log{display:none}nav{left:auto;right:0;transform:none}}
 .footnote{align-items:center}
 .moreDemos,.footnote .moreDemos span{display:inline-flex;align-items:center;gap:0}
 .moreDemos{gap:9px;font-weight:500;color:var(--blue);font-size:14px}
@@ -1418,37 +1416,20 @@ html:has(#taskPlayer[open]){overflow:hidden}
  .headline p{display:none}
 }
 
-/* Citation */
-#citation{padding:clamp(34px,3.5vw,56px) 0;border-top:1px solid #ffffff12;background:linear-gradient(110deg,#091725,#050a11 70%)}
-#citation .wrap{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,3vw,52px)}
-#citation h2{font-size:clamp(29px,2.55vw,40px);white-space:nowrap}
-#citation .wrap:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#7fcfff45,#7fcfff12)}
-#citation .wrap>div{order:1}
-#citation em{font-style:normal;color:#94d8ff}
-.citationActions{display:flex;gap:12px;justify-content:center}
-.citationActions .outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:42px;white-space:nowrap}
-.citationActions svg{stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
-#copyBib{min-width:148px;background:var(--white);color:#071323;font-weight:540}
-#copyBib:hover{background:#b6e5ff}
-#copyBib.copied{background:var(--aqua)}
+/* Header citation shortcut */
+#copyBib{width:96px;padding:0;gap:8px;line-height:36px}
+#copyBib .icon{width:16px;height:16px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#copyBib.copied{color:var(--aqua);border-color:#50e5c580}
 #copyBib:not(.copied) .check,#copyBib.copied .icon>:not(.check){display:none}
-#bibStatus{font-size:13px;text-align:center;color:#c1def0}
-#bibStatus:not(:empty){margin-top:12px}
-@media(min-width:741px) and (max-width:780px){
- nav{gap:13px}
+@media(min-width:741px) and (max-width:990px){
+ .head{width:calc(100% - 48px)}
+ nav{position:static;transform:none;gap:clamp(10px,5vw - 27px,16px)}
+ nav a{font-size:clamp(12px,1.55vw,13px)}
+}
+@media(max-width:990px){
+ #copyBib{font-size:13px;width:86px;gap:6px;line-height:34px}
 }
 @media(max-width:740px){
+ #copyBib{margin-left:auto;margin-right:12px}
  header.menu nav{max-height:calc(100dvh - var(--bar) - 12px);overflow-y:auto}
- .citationActions{gap:8px}
- .citationActions .outline{font-size:13px;gap:6px;padding:0 12px}
- #copyBib{min-width:132px}
-}
-@media(max-width:640px){
- #citation .wrap{flex-direction:column;gap:20px}
- #citation .wrap:after{display:none}
- #citation .wrap>div{width:100%}
-}
-@media(max-width:360px){
- .citationActions .outline{flex:1;padding:0 6px;font-size:12px}
- #copyBib{min-width:0}
 }
