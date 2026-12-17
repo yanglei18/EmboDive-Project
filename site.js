@@ -130,10 +130,15 @@ $$('nav a').forEach(b=>b.onclick=()=>{header.classList.remove('menu');open.setAt
 function scroll(){
  header.classList.toggle('solid',window.scrollY>40)
  let pages=$$('nav a'),active=pages.filter(a=>$(a.hash).getBoundingClientRect().top<window.innerHeight*.35).pop()||pages[0]
- if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3)active=pages.at(-1)
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3){
+  // On tall screens both links can land at the same scroll position.
+  const resultsInView=$('#results').getBoundingClientRect().top>=header.offsetHeight-3
+  active=resultsInView&&location.hash==='#results'?$('nav a[href="#results"]'):pages.at(-1)
+ }
  pages.forEach(b=>b.classList.toggle('on',b===active))
 }
 window.addEventListener('scroll',scroll,{passive:true})
+window.addEventListener('hashchange',scroll)
 window.addEventListener('resize',scroll)
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();haltPair()}})
 scroll()
@@ -876,8 +881,8 @@ window.replays={feature,arms,compare}
 })()
 
 ;(()=>{
- const button=$('#copyBib'),label=button.querySelector('span'),entry=$('#bibtex'),status=$('#bibStatus')
- const bib=entry.textContent+'\n'
+ const button=$('#copyBib'),label=button.querySelector('span'),status=$('#bibStatus')
+ const bib=$('#bibtex').textContent+'\n'
  if(location.protocol==='file:'){
   $('#citation a[download]').href='data:application/x-bibtex;charset=utf-8,'+encodeURIComponent(bib)
  }
@@ -896,8 +901,7 @@ window.replays={feature,arms,compare}
    reset=setTimeout(restore,2200)
   }catch{
    restore()
-   window.getSelection().selectAllChildren(entry)
-   status.textContent='BibTeX selected. Use your device’s Copy command or download the .bib file.'
+   status.textContent='Copy unavailable. Download the .bib file instead.'
   }
  }
 })()
