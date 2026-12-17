@@ -1,6 +1,6 @@
-# EmboDive
+# EmboDive: Turning a Locally Deployed LLM into a Real-Time Robot-Use Agent
 
-**Real-Time Robotic Manipulation via Local Streaming Inference**
+[Project page](https://yanglei18.github.io/EmboDive-Project/) · [Simulation code](https://github.com/yanglei18/EmboDive)
 
 This static research site presents recorded simulation episodes, an interactive control-loop diagram, paired timing comparisons and benchmark results. All videos, fonts and playback data are stored locally. The site works at a repository subpath and needs no build step, inference endpoint or API key.
 

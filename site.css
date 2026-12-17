@@ -1130,8 +1130,10 @@ html:has(#taskPlayer[open]){overflow:hidden}
 .wideIntro{height:calc(100% - clamp(149px,19cqh,192px));margin-top:var(--bar);display:flex;align-items:center;padding-bottom:var(--bar)}
 .headline{position:relative;z-index:2;width:49%;margin-top:2%}
 .headline .over{font-size:clamp(10px,.82vw,13px);color:#85d9ff;letter-spacing:.102em;margin-bottom:22px}
-.headline h1{line-height:1.02;font-weight:550;letter-spacing:-.079em;font-size:clamp(82px,8.2vw,132px);padding:0 .1em .05em 0;margin-left:-.04em;background:linear-gradient(157deg,#fff 12%,#e9f4ff 56%,#89c4f2);background-clip:text;color:transparent}
-.headline h2{font-weight:460;letter-spacing:-.037em;font-size:clamp(23px,2.01vw,33px);line-height:1.24;margin:16px 0;color:#f0f5fa}
+.headline .wordmark{display:block;line-height:1.02;font-weight:550;letter-spacing:-.079em;font-size:clamp(82px,8.2vw,132px);padding:0 .1em .05em 0;margin-left:-.04em;background:linear-gradient(157deg,#fff 12%,#e9f4ff 56%,#89c4f2);background-clip:text;color:transparent}
+.titleColon{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.projectTitle{display:block;font-weight:460;letter-spacing:-.037em;font-size:clamp(23px,2.01vw,33px);line-height:1.24;margin:16px 0;color:#f0f5fa}
+.projectTitle span{color:#80d6ff}
 .headline p{max-width:24em;font-size:clamp(16px,1.24vw,21px);color:#a5b7cc;line-height:1.58;text-wrap:pretty}
 .watchLinks,.twinLink,.jumpToGrid,.frontLine,.heroChapters button,.bar6,.armStats div,.armStats b,.twoShots span,.armGauges div,.pairHead6,.twinLegend,#armsChapters button{display:flex;align-items:center}
 .watchLinks{gap:27px;margin-top:clamp(25px,4.3cqh,42px)}
@@ -1238,7 +1240,7 @@ html:has(#taskPlayer[open]){overflow:hidden}
  .heroReadout{gap:3px}
  .heroChapters .icon{width:21px}
  .heroReadout small{font-size:10px}
- .headline h1{font-size:8.8vw}
+ .headline .wordmark{font-size:8.8vw}
  .headline p{font-size:16px}
  .wideIntro{padding-bottom:45px}
  #twinStage{gap:12px;grid-template-columns:1fr 31%}
@@ -1251,7 +1253,7 @@ html:has(#taskPlayer[open]){overflow:hidden}
 }
 @media(max-width:940px){
  .watchLinks{gap:17px}
- .headline h2{font-size:21px}
+ .projectTitle{font-size:21px}
  .headline p{font-size:15px}
  .watchLinks .enter{font-size:13px;padding:0 16px;line-height:44px}
  .twinLink{font-size:13px}
@@ -1273,8 +1275,8 @@ html:has(#taskPlayer[open]){overflow:hidden}
  #home{height:100svh;min-height:735px;max-height:1010px}
  .wideIntro{display:block;padding:0;height:calc(100% - 190px);margin-top:var(--bar)}
  .headline{text-align:center;width:100%;margin:0;padding-top:3cqh}
- .headline h1{font-size:min(17vw,10.1cqh);margin:0;padding-right:.04em}
- .headline h2{font-size:clamp(19px,4.75vw,24px);margin:9px auto}
+ .headline .wordmark{font-size:min(17vw,10.1cqh);margin:0;padding-right:.04em}
+ .projectTitle{font-size:clamp(19px,4.75vw,24px);margin:9px auto}
  .headline .over{justify-content:center;margin-bottom:11px;letter-spacing:.07em}
  .headline p{font-size:clamp(13px,3.3vw,16px);margin:auto;max-width:27em;line-height:1.45}
  .watchLinks{justify-content:center;gap:20px;margin-top:18px}
@@ -1327,7 +1329,7 @@ html:has(#taskPlayer[open]){overflow:hidden}
 }
 @media(max-width:374px){
  .headline .over{font-size:9px}
- .headline h2{font-size:17px}
+ .projectTitle{font-size:17px}
  .headline p{font-size:12px}
  .watchLinks{gap:11px}
  .watchLinks .enter,.twinLink{font-size:12px}
