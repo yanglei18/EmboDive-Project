@@ -22,7 +22,7 @@
 <meta name="citation_publication_date" content="2026/12/18">
 <meta name="citation_pdf_url" content="https://yanglei18.github.io/EmboDive-Project/EmboDive.pdf">
 <link rel="icon" href="./assets/brand.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?v=github">
+<link rel="stylesheet" href="./site.css?v=resources">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -33,9 +33,10 @@
 </svg>
 <header>
 <div class="wrap head">
-<a class="brand" href="#home"><svg viewBox="0 0 40 40"><use href="#brand"/></svg>EmboDive</a>
+<a class="brand" href="#home" aria-label="EmboDive home"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#brand"/></svg><span>EmboDive</span></a>
 <nav id="nav" aria-label="Main"><a href="#home" class="on">Overview</a><a href="#experience">Demo</a><a href="#method">How it works</a><a href="#streaming">Streaming</a><a href="#verification">Verification</a><a href="#tasks">Tasks</a><a href="#results">Results</a></nav>
-<div class="headActions">
+<div class="headActions" role="group" aria-label="Research resources">
+ <a class="outline reportLink" href="./EmboDive.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the technical report (PDF, 13 pages)" title="Technical Report (PDF)">Technical Report <span aria-hidden="true">PDF</span></a>
  <a class="outline repoLink" href="https://github.com/yanglei18/EmboDive" target="_blank" rel="noopener" aria-label="EmboDive source code on GitHub (opens in a new tab)">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
  <button type="button" id="copyBib" class="outline" title="Copy BibTeX">
   <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/><path class="check" d="m4 12 5 5L20 6"/></svg>
@@ -75,7 +76,6 @@
    </div>
    <p>The arm moves as the open-source model streams its plan. Gripper feedback guides corrections.</p>
    <div class="watchLinks"><a class="enter" href="#experience"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> Watch the demo</a>
-    <a class="reportLink" href="./EmboDive.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the technical report (PDF, 13 pages)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8M8 16h5"/></svg><span>Technical report</span><b>PDF</b></a>
     <a class="twinLink" href="#tasks">Dual-arm demo <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowDownRight"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg></a></div>
   </div>
   <div class="cinema">
