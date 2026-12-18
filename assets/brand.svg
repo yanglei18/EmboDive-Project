@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><linearGradient id="ice" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#dbfbff"/><stop offset=".52" stop-color="#58d3ff"/><stop offset="1" stop-color="#477aff"/></linearGradient></defs><path fill="url(#ice)" d="M0 7.3 19 16.6 39 0 38 6.1 19.3 22.1 0 12.6zm3 10.1 16.4 8L36 11.1l-1.3 6.2-15 13.3L3.5 22.5zm3.9 10.1L20 34l12.7-11.6-1.4 6.4-11 10.4L7.6 33z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 64" role="img" aria-label="EmboDive">
+  <defs>
+    <linearGradient id="ed-arc" gradientUnits="userSpaceOnUse" x1="32" y1="5" x2="42" y2="59">
+      <stop stop-color="#acefff"/>
+      <stop offset=".46" stop-color="#4fcaff"/>
+      <stop offset="1" stop-color="#477aff"/>
+    </linearGradient>
+    <linearGradient id="ed-fold" gradientUnits="userSpaceOnUse" x1="37" y1="17" x2="37" y2="47">
+      <stop stop-color="#245ff5"/>
+      <stop offset=".4" stop-color="#479aff"/>
+      <stop offset=".62" stop-color="#1768e5"/>
+      <stop offset="1" stop-color="#448fff"/>
+    </linearGradient>
+    <linearGradient id="ed-stream" gradientUnits="userSpaceOnUse" x1="1" y1="32" x2="42" y2="32">
+      <stop stop-color="#97ffef"/>
+      <stop offset="1" stop-color="#43e6d6"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ed-arc)" fill-rule="evenodd" d="M15 6h38c16.2 0 25.5 11.1 20.8 26S55.4 58 38.6 58H.5L6 47h15l15-30H9.5ZM47 17h4.5c9.1 0 13.3 6.6 10.6 15s-11.2 15-20.6 15H32Z"/>
+  <path fill="url(#ed-fold)" d="M36 17h11L32 47H21Z"/>
+  <path fill="url(#ed-stream)" d="M6.5 26.5h35.75l-5.5 11H1Z"/>
+</svg>

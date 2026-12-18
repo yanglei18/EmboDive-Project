@@ -21,19 +21,38 @@
 <meta name="citation_author" content="Chen Lv">
 <meta name="citation_publication_date" content="2026/12/18">
 <meta name="citation_pdf_url" content="https://yanglei18.github.io/EmboDive-Project/EmboDive.pdf">
-<link rel="icon" href="./assets/brand.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?v=resources">
+<link rel="icon" href="./assets/brand.svg?v=ed" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css?v=ed">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
- <linearGradient id="ice" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#dbfbff"/><stop offset=".52" stop-color="#58d3ff"/><stop offset="1" stop-color="#477aff"/></linearGradient>
- <symbol id="brand" viewBox="0 0 40 40"><path fill="url(#ice)" d="M0 7.3 19 16.6 39 0 38 6.1 19.3 22.1 0 12.6zm3 10.1 16.4 8L36 11.1l-1.3 6.2-15 13.3L3.5 22.5zm3.9 10.1L20 34l12.7-11.6-1.4 6.4-11 10.4L7.6 33z"/></symbol>
+    <linearGradient id="ed-arc" gradientUnits="userSpaceOnUse" x1="32" y1="5" x2="42" y2="59">
+      <stop stop-color="#acefff"/>
+      <stop offset=".46" stop-color="#4fcaff"/>
+      <stop offset="1" stop-color="#477aff"/>
+    </linearGradient>
+    <linearGradient id="ed-fold" gradientUnits="userSpaceOnUse" x1="37" y1="17" x2="37" y2="47">
+      <stop stop-color="#245ff5"/>
+      <stop offset=".4" stop-color="#479aff"/>
+      <stop offset=".62" stop-color="#1768e5"/>
+      <stop offset="1" stop-color="#448fff"/>
+    </linearGradient>
+    <linearGradient id="ed-stream" gradientUnits="userSpaceOnUse" x1="1" y1="32" x2="42" y2="32">
+      <stop stop-color="#97ffef"/>
+      <stop offset="1" stop-color="#43e6d6"/>
+    </linearGradient>
+
+  <symbol id="brand" viewBox="0 0 76 64">
+    <path fill="url(#ed-arc)" fill-rule="evenodd" d="M15 6h38c16.2 0 25.5 11.1 20.8 26S55.4 58 38.6 58H.5L6 47h15l15-30H9.5ZM47 17h4.5c9.1 0 13.3 6.6 10.6 15s-11.2 15-20.6 15H32Z"/>
+    <path fill="url(#ed-fold)" d="M36 17h11L32 47H21Z"/>
+    <path fill="url(#ed-stream)" d="M6.5 26.5h35.75l-5.5 11H1Z"/>
+  </symbol>
 </defs>
 </svg>
 <header>
 <div class="wrap head">
-<a class="brand" href="#home" aria-label="EmboDive home"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#brand"/></svg><span>EmboDive</span></a>
+<a class="brand" href="#home" aria-label="EmboDive home"><svg viewBox="0 0 76 64" aria-hidden="true"><use href="#brand"/></svg><span>EmboDive</span></a>
 <nav id="nav" aria-label="Main"><a href="#home" class="on">Overview</a><a href="#experience">Demo</a><a href="#method">How it works</a><a href="#streaming">Streaming</a><a href="#verification">Verification</a><a href="#tasks">Tasks</a><a href="#results">Results</a></nav>
 <div class="headActions" role="group" aria-label="Research resources">
  <a class="outline reportLink" href="./EmboDive.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the technical report (PDF, 13 pages)" title="Technical Report (PDF)">Technical Report <span aria-hidden="true">PDF</span></a>
@@ -488,7 +507,7 @@
 <dialog id="sourceDialog" aria-labelledby="referenceName"><div class="modalTitle"><div class="over tag"><i></i> Published reference</div><button class="close" aria-label="Close reference"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="sourceBody"></div></dialog>
 </div></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 40 40"><use href="#brand"/></svg>EmboDive</a><span>Offline replay · LIBERO-Pro · 1× recorded time</span><a href="#home">Back to top <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowUp"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 76 64"><use href="#brand"/></svg>EmboDive</a><span>Offline replay · LIBERO-Pro · 1× recorded time</span><a href="#home">Back to top <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon ArrowUp"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></div></footer>
 <dialog id="record">
 <div class="modalTitle"><div class="over tag"><i></i> Episode log <b>/</b> Spatial 08</div><button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="icon X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
 <h2>Original simulation frame</h2>
