@@ -1438,6 +1438,8 @@ html:has(#taskPlayer[open]){overflow:hidden}
 
 /* Header actions */
 .headActions{display:flex;align-items:center;gap:10px;flex:none}
+.headActions .repoLink{display:inline-flex;align-items:center;color:var(--aqua);border-color:#50e5c566;background:#50e5c510}
+.headActions .repoLink:hover{color:white;border-color:var(--aqua);background:#50e5c524}
 .headActions .outline{line-height:36px;gap:8px;white-space:nowrap}
 .headActions .icon{width:16px;height:16px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #copyBib{width:96px;padding:0}
@@ -1464,7 +1466,7 @@ html:has(#taskPlayer[open]){overflow:hidden}
  .head{width:calc(100% - 28px)}
  .headActions{gap:6px;margin-right:6px}
  .headActions .outline{font-size:12px;padding-inline:10px}
- .headActions .log .icon{display:none}
+ .headActions .repoLink .icon{display:none}
  #copyBib{width:78px}
 }
 @media(max-width:380px){
