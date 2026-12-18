@@ -1150,6 +1150,24 @@ html:has(#taskPlayer[open]){overflow:hidden}
 .watchLinks,.twinLink,.jumpToGrid,.frontLine,.heroChapters button,.bar6,.armStats div,.armStats b,.twoShots span,.armGauges div,.pairHead6,.twinLegend,#armsChapters button{display:flex;align-items:center}
 .watchLinks{gap:27px;margin-top:clamp(18px,2.7cqh,32px)}
 .watchLinks .enter{line-height:50px;padding:0 22px;gap:11px;font-size:15px}
+.reportLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;color:var(--aqua);font-size:15px;font-weight:520;min-height:40px}
+.reportLink:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.reportLink .icon{width:18px;height:18px}
+.reportLink b{display:none;font-weight:inherit}
+@media (max-width:1250px){
+ .watchLinks{gap:17px}
+ .reportLink{font-size:13px}
+}
+@media (min-width:741px) and (max-width:1100px),(max-width:490px){
+ .reportLink span{display:none}
+ .reportLink b{display:inline}
+ .reportLink{gap:4px}
+}
+@media (min-width:741px) and (max-width:870px),(max-width:405px){
+ .headline .watchLinks{gap:11px}
+ .reportLink .icon{display:none}
+ .watchLinks .enter .icon{display:none}
+}
 .twinLink,.jumpToGrid{gap:9px;color:#c6e7fd;font-weight:480;font-size:15px;white-space:nowrap}
 .twinLink .icon,.jumpToGrid .icon{color:var(--blue)}
 .twinLink:hover,.jumpToGrid:hover{color:#79d8ff}
