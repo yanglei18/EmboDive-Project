@@ -1,4 +1,4 @@
-# EmboDive: Turning a Locally Deployed VLM into a Real-Time Robot-Use Agent
+# EmboDive: Turning a Locally Deployed MLLM into a Real-Time Robot-Use Agent
 
 [Project page](https://yanglei18.github.io/EmboDive-Project/) · **[Technical Report (PDF)](https://yanglei18.github.io/EmboDive-Project/EmboDive.pdf)** · [Simulation code](https://github.com/yanglei18/EmboDive)
 
